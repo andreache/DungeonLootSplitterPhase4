@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Andrea Che">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+        <section class="panel">
+        <h2>Party Setup</h2>
+
+        <label for="partySize">Number of Party Members:</label>
+        <input type="number" id="partySize" name="partySize" min="1" step="1" value="1">
+
+        <button type="button" id="resetButton">Reset All</button>
+        <button type="button" id="syncButton">Sync to Server</button>
+        <button type="button" id="loadButton">Load from Server</button>
+
+        <p id="serverMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+            <h2>Add Loot</h2>
+
+            <label for="lootName">Loot Name:</label>
+            <input type="text" id="lootName" name="lootName">
+
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" id="lootValue" name="lootValue" min="0" step="0.01">
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" min="1" step="1">
+
+            <button type="button" id="addLootButton">Add Loot</button>
+
+            <p id="validationMessage" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+
+            <div id="noLootMessage">No loot added.</div>
+
+            <div class="loot-table" id="lootTable">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+
+                <div id="lootRows"></div>
+            </div>
+
+            <div class="total-row" id="totalRow">
+                Total Loot: $<span id="totalValue">0.00</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+
+            <button type="button" id="splitLootButton">Split Loot</button>
+
+            <p id="splitMessage" role="status" aria-live="polite"></p>
+
+            <div id="splitResults">
+                <p>Total Loot: $<span id="splitTotal">0.00</span></p>
+
+                <p>Loot Per Party Member: $<span id="lootPerMember">0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+
+            <p>
+                In Phase 4, I added two buttons that allow the user to save and load their loot from a server. Before updating the loot array and party size, I checked that the information from the server is valid. Once everything was validated, I save the data to localStorage and use updateUI() to update the page. I was able to add these features while still using most of my code from Phase 3.
+        </section>
+    </main>
+
+ 
+</body>
+</html>

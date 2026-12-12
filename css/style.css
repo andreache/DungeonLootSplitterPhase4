@@ -1,0 +1,156 @@
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #e3c1ab;
+    color: #333333;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.panel {
+    background-color: #f7e9df;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #b99a85;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+h1, h2 {
+    color: #333333;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 10px;
+}
+
+button {
+    background-color: #614737;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #493326;
+}
+
+button:disabled {
+    background-color: #777777;
+    cursor: not-allowed;
+}
+
+#validationMessage,
+#splitMessage {
+    color: darkred;
+}
+
+/* Loot list columns */
+
+#lootRows {
+    display: contents;
+}
+
+.loot-table {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.loot-header {
+    font-weight: 600;
+    border-bottom: 2px solid #b99a85;
+    padding-bottom: 0.25rem;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-cell {
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
+}
+
+.loot-cell button {
+    width: 100%;
+    padding: 8px;
+}
+
+.total-row {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#splitResults {
+    margin-top: 20px;
+}
+
+/* Hide results when they are not available */
+
+.hidden {
+    display: none;
+}
+
+/* Desktop layout */
+
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .panel {
+        margin-bottom: 0;
+    }
+
+    .reflection {
+        grid-column: span 2;
+    }
+}
+
+#resetButton {
+    background-color: #8b3030;
+    margin-top: 10px;
+}
+
+#resetButton:hover {
+    background-color: #692424;
+}
+
+
+#syncButton,
+#loadButton {
+    margin-top: 10px;
+}
+
+#serverMessage {
+    font-weight: bold;
+}
